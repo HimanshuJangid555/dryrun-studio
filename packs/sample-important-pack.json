@@ -1,0 +1,126 @@
+{
+  "packId": "university-midterm-2026",
+  "name": "University DSA Midterm High-Yield Pack",
+  "version": "1.0.0",
+  "description": "Drop-in important questions pack adding Sliding Window Max-Average & Sorted Two-Sum exam drills.",
+  "topics": [
+    {
+      "id": "pack-midterm-max-avg-window",
+      "sprintId": "d1-s1",
+      "day": 1,
+      "sprintNumber": 1,
+      "title": "Exam Drill: Max Subarray Sum (k-Window)",
+      "subtitle": "University Midterm Frequent Question (Fixed Window)",
+      "weightage": 10,
+      "estimatedMinutes": 20,
+      "examImportant": true,
+      "payload": {
+        "engineId": "sliding-window",
+        "defaultInput": { "nums": [1, 12, -5, -6, 50, 3], "k": 4 },
+        "inputSchema": [
+          { "key": "nums", "label": "Exam Array", "type": "number_array" },
+          { "key": "k", "label": "Window k", "type": "number" }
+        ],
+        "concept": {
+          "en": "High-yield exam variant of Sliding Window: compute the maximum sum across any contiguous block of size k (used directly to find Maximum Average Subarray).",
+          "hinglish": "Exam mein aane wala Sliding Window question: k size ki kisi bhi contiguous window ka maximum sum (ya average) O(n) mein nikalo.",
+          "analogyTitle": "4-Semester GPA Best Streak",
+          "analogyEn": "To find your best 4 consecutive semesters, slide a 4-semester frame across your transcript.",
+          "analogyHinglish": "Apne lagatar 4 best semesters dhoondhne ke liye 4-box ka frame slide karte jao.",
+          "examObjective": "Handle negative numbers inside the initial window without setting `best = 0`."
+        },
+        "code": {
+          "cpp": [
+            { "lineNumber": 1, "text": "int maxWindow(vector<int>& a, int k) {" },
+            { "lineNumber": 2, "text": "  int win = 0; for(int i=0;i<k;i++) win+=a[i]; int best = win;", "role": "Init" },
+            { "lineNumber": 3, "text": "  for (int i = k; i < a.size(); i++) {", "role": "Guard" },
+            { "lineNumber": 4, "text": "    win += a[i] - a[i - k];", "role": "State Update" },
+            { "lineNumber": 5, "text": "    best = max(best, win);", "role": "State Update" },
+            { "lineNumber": 6, "text": "  }" },
+            { "lineNumber": 7, "text": "  return best;", "role": "Return" }
+          ],
+          "python": [
+            { "lineNumber": 1, "text": "def max_window(a, k):" },
+            { "lineNumber": 2, "text": "    win = best = sum(a[:k])", "role": "Init" },
+            { "lineNumber": 3, "text": "    for i in range(k, len(a)):", "role": "Guard" },
+            { "lineNumber": 4, "text": "        win += a[i] - a[i - k]", "role": "State Update" },
+            { "lineNumber": 5, "text": "        best = max(best, win)", "role": "State Update" },
+            { "lineNumber": 6, "text": "    return best", "role": "Return" }
+          ],
+          "java": [
+            { "lineNumber": 1, "text": "int maxWindow(int[] a, int k) {" },
+            { "lineNumber": 2, "text": "  int win = 0; for(int i=0;i<k;i++) win+=a[i]; int best = win;", "role": "Init" },
+            { "lineNumber": 3, "text": "  for (int i = k; i < a.length; i++) {", "role": "Guard" },
+            { "lineNumber": 4, "text": "    win += a[i] - a[i - k];", "role": "State Update" },
+            { "lineNumber": 5, "text": "    best = Math.max(best, win);", "role": "State Update" },
+            { "lineNumber": 6, "text": "  }" },
+            { "lineNumber": 7, "text": "  return best;", "role": "Return" }
+          ],
+          "pseudocode": [
+            { "lineNumber": 1, "text": "win = best = SUM(a[0..k-1])", "role": "Init" },
+            { "lineNumber": 2, "text": "FOR i = k TO n - 1:", "role": "Guard" },
+            { "lineNumber": 3, "text": "  win += a[i] - a[i - k]", "role": "State Update" },
+            { "lineNumber": 4, "text": "  best = MAX(best, win)", "role": "State Update" },
+            { "lineNumber": 5, "text": "RETURN best", "role": "Return" }
+          ]
+        },
+        "hints": {
+          "intuition": "Do not initialize `best = 0` — negative window sums are valid!",
+          "dataStructure": "Scalar accumulator `win`.",
+          "pseudocode": "Initialize `best = win` after computing the first `k` sum."
+        },
+        "spotTheBug": {
+          "promptEn": "If all numbers are negative (`[-4, -2, -9]`, `k = 2`), what breaks `int best = 0`?",
+          "promptHi": "Agar saare numbers negative hon toh `int best = 0` se kya galat aayega?",
+          "language": "cpp",
+          "codeLines": [
+            "int win = 0, best = 0;",
+            "for (int i = 0; i < k; i++) win += a[i];",
+            "for (int i = k; i < n; i++) { win += a[i] - a[i - k]; best = max(best, win); }"
+          ],
+          "bugLineNumber": 1,
+          "buggyFragment": "best = 0;",
+          "options": [
+            {
+              "id": "opt1",
+              "label": "Initialize `best = win` right after the first window loop",
+              "isCorrect": true,
+              "feedbackEn": "Exact! Otherwise `best` stays 0 even when every window sum is negative.",
+              "feedbackHi": "Bilkul sahi! Pehli window ke sum se `best` initialize karna zaroori hai."
+            },
+            {
+              "id": "opt2",
+              "label": "Start the second loop at `i = 0`",
+              "isCorrect": false,
+              "feedbackEn": "That reads `a[-k]` out of bounds!",
+              "feedbackHi": "Isse `a[-k]` out-of-bounds crash hoga."
+            }
+          ]
+        },
+        "rapidRevision": {
+          "timeBest": "O(n)",
+          "timeAverage": "O(n)",
+          "timeWorst": "O(n)",
+          "space": "O(1)",
+          "examTrap": "Initializing `best = 0` fails all-negative windows.",
+          "keyTakeaway": "Always seed `best` with the actual first window sum."
+        },
+        "starterCode": {
+          "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ int n,k; cin>>n>>k; vector<int> a(n); for(int i=0;i<n;i++) cin>>a[i]; int w=0; for(int i=0;i<k;i++) w+=a[i]; int b=w; for(int i=k;i<n;i++){ w+=a[i]-a[i-k]; b=max(b,w); } cout<<b<<\"\\n\"; }",
+          "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, k, a = d[0], d[1], d[2:]\nw = b = sum(a[:k])\nfor i in range(k, n):\n    w += a[i] - a[i - k]\n    b = max(b, w)\nprint(b)",
+          "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(), k=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++) a[i]=sc.nextInt(); int w=0; for(int i=0;i<k;i++) w+=a[i]; int b=w; for(int i=k;i<n;i++){ w+=a[i]-a[i-k]; b=Math.max(b,w); } System.out.println(b); }\n}"
+        },
+        "testCases": [
+          { "id": "pt1", "label": "Exam positive+negative", "stdinInput": "6 4\n1 12 -5 -6 50 3\n", "expectedOutput": "51" },
+          { "id": "pt2", "label": "All negative", "stdinInput": "3 2\n-4 -2 -9\n", "expectedOutput": "-6" }
+        ],
+        "flashcard": {
+          "frontPrompt": "What is the #1 bug in fixed-size Sliding Window Max Sum?",
+          "backAnswer": "Setting `best = 0` instead of `best = firstWindowSum`, which fails when all elements are negative.",
+          "analogy": "Assuming your best semester GPA is at least 0 before checking negative scores.",
+          "boundaryTrap": "Always guard `k <= n`."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 125, 140, 0.35) transparent;
+  }
+}
+
+.macos-drag-region {
+  -webkit-app-region: drag;
+}
+
+.macos-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  .cheat-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

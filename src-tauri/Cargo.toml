@@ -1,0 +1,23 @@
+[package]
+name = "dryrun-studio"
+version = "0.1.0"
+description = "DryRun Studio — Offline-first macOS 2-Day DSA Pass & Mastery Desktop Application"
+authors = ["DryRun Studio"]
+edition = "2021"
+
+[lib]
+name = "dryrun_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
